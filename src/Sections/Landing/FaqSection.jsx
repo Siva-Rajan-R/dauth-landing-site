@@ -7,28 +7,28 @@ const MotionSpan = motion.span;
 
 const faqs = [
   {
-    q: 'Does DAuth store or lock in my application’s user database?',
-    a: 'No. DAuth is non-custodial by design. After a user authenticates via social OAuth, OTP, or passkeys, DAuth returns a signed JWT containing verified identity claims and your custom additional_infos so your backend stores and owns every user record.',
+    q: 'Where do my application’s user records live?',
+    a: 'Your application stores and manages its user records. DAuth hosts the sign-in flow and returns signed identity claims for your backend to use.',
   },
   {
-    q: 'How do one-time login URLs protect against replay attacks?',
-    a: 'Each POST /auth call generates a short-lived, single-use signin_url and signup_url bound to your API key. Once the user completes sign-in and your backend exchanges the returned token_id with your client_secret, the session cannot be replayed.',
+    q: 'Can I customize both sign-in and sign-up?',
+    a: 'Yes. Create an authentication template, set its branding and sign-in methods, and add the signup fields your app needs. You can configure sign-in and sign-up separately and preview both in the console.',
   },
   {
-    q: 'Which authentication providers and 2FA methods are supported out of the box?',
-    a: 'DAuth supports Google, GitHub, Microsoft, and Facebook OAuth 2.0, Email & Password, Email OTP, Mobile SMS OTP, WebAuthn Passkeys, and product-scoped TOTP 2FA via dedicated /auth/2fa/setup and /auth/2fa/verify endpoints.',
+    q: 'How do I automate emails from my application?',
+    a: 'Create an HTML or plain-text template with variables, select a sender, and call the email API when your app needs to send a message. You can use DAuth’s default sender or connect your own verified address.',
   },
   {
-    q: 'Can we customize the hosted login UI and signup fields?',
-    a: 'Yes. From the DAuth Console you can configure your brand name, logo, accent color, card theme, and custom signup fields (up to 2 on Community, 6 on Growth, 12 on Scale, and unlimited on Enterprise) with a live preview.',
+    q: 'Can I send my own SMS message?',
+    a: 'Yes. With a Twilio connection configured for your DAuth account, call the SMS API with a recipient and your message text. Your application decides when to send it, and Twilio handles delivery and billing.',
   },
   {
-    q: 'How does Location-Based Access Control work?',
-    a: 'On Growth plans and above, you can restrict authentication requests by geographic region directly from the Location Auth panel, blocking unauthorized regions before a session token is issued.',
+    q: 'How are message sends different from authentication OTPs?',
+    a: 'Automated emails are template messages such as welcome emails and notifications. Authentication email OTP is separate. Hosted SMS OTP uses the DAuth credit balance on metered accounts, while transactional SMS uses your Twilio account.',
   },
   {
-    q: 'How is authentication usage counted for billing?',
-    a: 'Only successfully completed logins count toward your monthly quota. Login portal page views, generated one-time URLs, failed passwords, and expired or cancelled OTP attempts are never billed.',
+    q: 'Do I need a backend?',
+    a: 'Use a backend or serverless function to make authenticated API calls and exchange sign-in callback codes. Keep your account client secret on that server.',
   },
 ];
 
@@ -44,10 +44,10 @@ export const FaqSection = () => {
               FAQ
             </span>
             <h2 className="text-3xl font-semibold tracking-[-0.025em] text-slate-900">
-              How sign-in works with DAuth.
+              Authentication and messaging questions
             </h2>
             <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-              Find out where user data lives, how one-time links expire, and which logins count toward your bill.
+              Learn how to customize sign-in, trigger messages, and connect your application securely.
             </p>
           </div>
 

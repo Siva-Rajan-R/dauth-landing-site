@@ -1,41 +1,37 @@
 import {
   LayersIcon,
-  ShieldLockIcon,
+  OtpEnvelopeIcon,
   UsersPartnerIcon,
   TerminalApiIcon,
 } from './LandingIcons';
 
 const deployments = [
   {
-    sector: 'SaaS & Multi-Tenant Platforms',
-    headline: 'Keep every tenant user record inside your own application database.',
-    description:
-      'Pass tenant_id and role context inside additional_infos when initiating auth. DAuth authenticates users via OAuth, OTP, or passkeys and returns signed claims straight to your backend.',
-    stack: ['Non-Custodial DB', 'additional_infos', 'Signed JWT', 'Custom Fields'],
+    sector: 'SaaS onboarding',
+    headline: 'Sign users up and welcome them by email',
+    description: 'Configure a branded signup page with the fields you need. After your app creates the account, send a welcome template with the user’s name and workspace.',
+    stack: ['Authentication templates', 'Custom signup fields', 'Welcome email'],
     Icon: LayersIcon,
   },
   {
-    sector: 'FinTech, Healthcare & Compliance',
-    headline: 'Enforce geo-fenced logins, TOTP 2FA, and zero-replay one-time URLs.',
-    description:
-      'Lock authentication to approved geographic locations, provision product-scoped TOTP 2FA via QR code endpoints, and protect every callback with single-use token_id verification.',
-    stack: ['Location Auth', 'TOTP 2FA', 'One-Time URL', 'Redirect Whitelist'],
-    Icon: ShieldLockIcon,
+    sector: 'Customer notifications',
+    headline: 'Send a message when an order or booking changes',
+    description: 'Have your backend trigger a personalized confirmation email or send an SMS reminder through your Twilio connection.',
+    stack: ['Template variables', 'Transactional SMS'],
+    Icon: OtpEnvelopeIcon,
   },
   {
-    sector: 'Software Agencies & Dev Shops',
-    headline: 'Provision branded authentication across every client product you ship.',
-    description:
-      'Manage isolated API keys, custom branding, and social OAuth configurations per client project from a single console — packaging managed authentication as a recurring service.',
-    stack: ['Multi-Project Keys', 'White-Label UI', 'Per-Client Secrets', 'Partner Ready'],
+    sector: 'Agencies and product teams',
+    headline: 'Give each app its own sign-in experience',
+    description: 'Manage multiple authentication templates from one console. Set each app’s branding, OAuth credentials, and email OTP template.',
+    stack: ['Per-template branding', 'Custom OAuth', 'Email OTP'],
     Icon: UsersPartnerIcon,
   },
   {
-    sector: 'Web, Mobile & API Backends',
-    headline: 'Integrate once over pure HTTP without heavy client-side SDK bloat.',
-    description:
-      'Connect React, Next.js, Flutter/Dart, Python FastAPI, or backend microservices using three clean REST calls. Works identically across web portals and mobile apps.',
-    stack: ['Pure REST API', 'JS / Python / Dart', 'Passkeys (WebAuthn)', 'Email & SMS OTP'],
+    sector: 'Backend and serverless apps',
+    headline: 'Trigger authentication and messages from your own code',
+    description: 'Call DAuth over HTTP from a backend or serverless function. Your app decides when to start a session or send a message.',
+    stack: ['REST APIs', 'Server-side credentials'],
     Icon: TerminalApiIcon,
   },
 ];
@@ -49,7 +45,7 @@ export const UseCasesSection = () => {
             Use Cases
           </span>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-slate-900">
-            From customer logins to partner access.
+            How teams use DAuth
           </h2>
         </div>
 

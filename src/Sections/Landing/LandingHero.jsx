@@ -2,11 +2,10 @@ import { DAuthAntigravityField } from './DAuthAntigravityField';
 import { ArrowRightIcon } from './LandingIcons';
 import { consoleUrl } from '../../config';
 
-const heroMetrics = [
-  { label: 'Auth Providers', value: '8+ Built-in' },
-  { label: 'Session Links', value: 'One-Time URL' },
-  { label: 'User Ownership', value: 'Non-Custodial' },
-  { label: 'Integration', value: 'Pure REST / JWT' },
+const productModules = [
+  { label: 'Authentication', value: 'Branded sign-in and sign-up' },
+  { label: 'Email', value: 'Reusable message templates' },
+  { label: 'SMS', value: 'OTP and transactional texting' },
 ];
 
 export const LandingHero = () => {
@@ -20,11 +19,11 @@ export const LandingHero = () => {
       <div className="relative z-10 w-full mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 text-center">
         <div className="space-y-7">
           <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-semibold tracking-[-0.03em] text-slate-900 leading-[1.06] mx-auto max-w-3xl">
-            Ship sign-in fast. <span className="text-brand-ink">Keep your user data.</span>
+            Build the features <span className="text-brand-ink">your users come back for.</span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            Add social sign-in, email and SMS codes, passkeys, two-factor authentication, location-based access, and branded login pages through one REST API. Your user records stay in your database.
+            Spend more time improving your product. DAuth gives you branded sign-in, reusable email templates, and SMS you can trigger from your app.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 pt-2">
@@ -42,8 +41,8 @@ export const LandingHero = () => {
             </a>
           </div>
 
-          <div className="pt-8 mt-4 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl mx-auto">
-            {heroMetrics.map((item) => (
+          <div className="pt-8 mt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl mx-auto">
+            {productModules.map((item) => (
               <div key={item.label}>
                 <div className="font-mono text-[10.5px] uppercase tracking-wider text-slate-500">
                   {item.label}

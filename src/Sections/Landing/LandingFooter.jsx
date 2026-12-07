@@ -14,10 +14,10 @@ export const LandingFooter = () => {
             Get Started
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.025em] text-slate-900">
-            Make your login page feel like your app.
+            Set up authentication and messaging
           </h2>
           <p className="mt-4 text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
-            Configure your first project in under a minute. Enable Google, GitHub, OTP, TOTP 2FA, and branded login portals without giving up your user database.
+            Create your first authentication template, set up an email sender, and connect messaging to your application.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <a href={consoleUrl('/sign-in')}
@@ -52,7 +52,7 @@ export const LandingFooter = () => {
                 </span>
               </div>
               <p className="text-xs text-slate-500 leading-relaxed max-w-xs">
-                Non-custodial authentication infrastructure for OAuth 2.0 social logins, passwordless Email &amp; Mobile OTP, TOTP 2FA, passkeys, and branded hosted portals.
+                Hosted authentication, customizable email templates, and SMS APIs from Debuggers Technologies.
               </p>
             </div>
 
@@ -63,8 +63,9 @@ export const LandingFooter = () => {
               <ul className="space-y-2.5 text-xs text-slate-600">
                 <li><a href="#platform" className="hover:text-slate-900">Overview</a></li>
                 <li><a href="#capabilities" className="hover:text-slate-900">One-Time URLs</a></li>
-                <li><a href="#capabilities" className="hover:text-slate-900">Social &amp; OTP</a></li>
-                <li><a href="#capabilities" className="hover:text-slate-900">TOTP 2FA &amp; Geo</a></li>
+                <li><a href={consoleUrl('/docs#authentication')} className="hover:text-slate-900">Authentication</a></li>
+                <li><a href={consoleUrl('/docs#email')} className="hover:text-slate-900">Email templates</a></li>
+                <li><a href={consoleUrl('/docs#sms')} className="hover:text-slate-900">SMS sending</a></li>
                 <li><a href="#pricing" className="hover:text-slate-900">Pricing</a></li>
               </ul>
             </div>

@@ -5,23 +5,23 @@ import { ShieldLockIcon, LayersIcon, OneTimeLinkIcon, KeySecretIcon } from './La
 
 const architecturePillars = [
   {
-    title: 'Non-Custodial Identity Ownership',
-    desc: 'Your application stores and governs its own user records. DAuth handles verification without locking user data into a third-party silo.',
+    title: 'Your application owns user records',
+    desc: 'DAuth hosts the authentication flow and returns signed identity claims for your backend to use with your own user records.',
     Icon: LayersIcon,
   },
   {
-    title: 'One-Time Session Isolation',
-    desc: 'Every login request spawns a short-lived, single-use URL and authorization code invalidated immediately upon token exchange.',
+    title: 'Short-lived authentication sessions',
+    desc: 'Your backend starts a session. After sign-in, exchange the callback code once to receive a signed JWT.',
     Icon: OneTimeLinkIcon,
   },
   {
-    title: 'Strict Redirect & Secret Verification',
-    desc: 'All callback URLs are checked against project whitelists, and token swaps require backend client_id + client_secret proof.',
+    title: 'Callback URLs and account secrets',
+    desc: 'Choose success URLs in the authentication template. Keep the account client secret on your server for session creation and callback exchange.',
     Icon: ShieldLockIcon,
   },
   {
-    title: 'Per-Project Policy & 2FA Scoping',
-    desc: 'Configure social providers, custom signup fields, geo-fencing rules, and TOTP 2FA issuers independently per Client ID.',
+    title: 'Settings per template',
+    desc: 'Set social providers, signup fields, location rules, and authenticator-app verification for the app that uses the template.',
     Icon: KeySecretIcon,
   },
 ];
@@ -61,10 +61,10 @@ export const AuthArchitectureSection = () => {
                 Architecture
               </span>
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-slate-900">
-                A one-time link for every sign-in.
+                How hosted authentication works
               </h2>
               <p className="mt-4 text-base text-slate-600 leading-relaxed max-w-2xl">
-                DAuth issues a single-use session link, validates the redirect origin, and verifies the request server to server. Your backend handles the user record.
+                Start a session from your backend, open the hosted sign-in or sign-up URL, then exchange the callback code on your server.
               </p>
             </div>
 

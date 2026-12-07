@@ -2,39 +2,24 @@ import { CheckIcon } from './LandingIcons';
 
 const comparisonRows = [
   {
-    capability: 'Application owns user database',
-    dauth: 'Core Non-Custodial Model',
-    traditional: 'Vendor-hosted user silo',
+    capability: 'Hosted authentication',
+    dauth: 'Hosts branded sign-in and sign-up and returns a callback code',
+    application: 'Supplies the template ID, exchanges the code, and manages user records',
   },
   {
-    capability: 'Billing measurement',
-    dauth: 'Completed Logins Only',
-    traditional: 'MAU / Total Stored Users',
+    capability: 'Automated email',
+    dauth: 'Renders the selected template and submits it to the configured sender',
+    application: 'Chooses when to send and supplies the recipient and template variables',
   },
   {
-    capability: 'One-time session URLs',
-    dauth: 'Built-in per auth request',
-    traditional: 'Standard static redirects',
+    capability: 'Transactional SMS',
+    dauth: 'Submits the message through your connected Twilio account',
+    application: 'Chooses when to send and supplies the phone number and message text',
   },
   {
-    capability: 'Social, Email OTP, TOTP 2FA & Passkeys',
-    dauth: 'Included across plans',
-    traditional: 'Often tiered add-ons',
-  },
-  {
-    capability: 'Custom login UI & dynamic signup fields',
-    dauth: 'No-code Brand Customizer',
-    traditional: 'Rigid templates or custom CSS',
-  },
-  {
-    capability: 'Location-based access control',
-    dauth: 'Built-in Edge Geo Rules',
-    traditional: 'Enterprise-only add-on',
-  },
-  {
-    capability: 'Partner / Agency multi-client model',
-    dauth: 'Centralized Multi-Project Console',
-    traditional: 'Separate billing per tenant',
+    capability: 'Authentication OTP',
+    dauth: 'Sends and verifies codes during hosted authentication',
+    application: 'Enables OTP channels, sets resend rules, and funds hosted SMS OTP credits where applicable',
   },
 ];
 
@@ -45,14 +30,14 @@ export const ComparisonSection = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl">
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand-action block mb-3">
-              Compare DAuth
+              Integration responsibilities
             </span>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-slate-900">
-              See how DAuth handles users, sessions, and billing.
+              What DAuth handles and what your app controls
             </h2>
           </div>
           <p className="text-sm sm:text-base text-slate-600 max-w-md leading-relaxed">
-            DAuth is engineered around non-custodial data ownership, single-use session security, and fair usage billing.
+            Configure authentication and delivery in DAuth, then call the relevant API from your backend.
           </p>
         </div>
 
@@ -65,10 +50,10 @@ export const ComparisonSection = () => {
                     Capability
                   </th>
                   <th className="py-4 px-6 font-mono text-[11px] uppercase tracking-wider text-brand-action font-medium bg-brand-soft/60 border-x border-brand-line/70">
-                    DAuth Platform
+                    DAuth
                   </th>
                   <th className="py-4 px-6 font-mono text-[11px] uppercase tracking-wider text-slate-500 font-medium">
-                    Traditional Custodial Auth
+                    Your application
                   </th>
                 </tr>
               </thead>
@@ -87,7 +72,7 @@ export const ComparisonSection = () => {
                       </span>
                     </td>
                     <td className="py-4 px-6 text-slate-500">
-                      {row.traditional}
+                      {row.application}
                     </td>
                   </tr>
                 ))}

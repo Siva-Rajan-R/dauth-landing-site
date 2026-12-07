@@ -35,7 +35,7 @@ const paidPlans = [
       'UI theme & brand logo customization',
       'Up to 6 custom signup fields',
       'Location-Based Access Control',
-      'Email OTP included + Mobile OTP',
+      'Email OTP included · hosted SMS OTP uses credits',
     ],
   },
   {
@@ -105,11 +105,10 @@ export const PricingShowcaseSection = () => {
             Pricing
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.025em] text-slate-900 leading-[1.1]">
-            Plans priced by{' '}
-            <span className="text-brand-action">successful logins.</span>
+            Authentication plans and <span className="text-brand-action">messaging allowances</span>
           </h2>
           <p className="text-base text-slate-600 leading-relaxed">
-            Every tier includes Google, GitHub, Microsoft, Facebook, Email OTP, TOTP 2FA, and Passkeys. Failed logins, page hits, and expired OTPs are never billed.
+            Compare completed-login quotas and automated email allowances. Hosted SMS OTP uses prepaid credits. Transactional SMS through Twilio is billed by Twilio.
           </p>
         </div>
 
@@ -303,16 +302,16 @@ export const PricingShowcaseSection = () => {
               </span>
               <p className="text-slate-600 leading-relaxed">
                 <strong className="font-semibold text-slate-900">1 Request = 1 Completed Login:</strong>{' '}
-                Successful Google, GitHub, Microsoft, Facebook, Email OTP, Mobile OTP, or Passkey authentications.
+                Completed sign-ins through your enabled authentication methods count toward the login quota.
               </p>
             </div>
             <div className="px-6 py-4 flex items-start gap-2.5">
               <span className="mt-0.5 rounded bg-slate-200 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-700 shrink-0">
-                FREE
+                LOGIN QUOTA
               </span>
               <p className="text-slate-600 leading-relaxed">
-                <strong className="font-semibold text-slate-900">Never Counted:</strong>{' '}
-                Login portal page views, generated one-time URLs, failed passwords, expired OTPs, or cancelled attempts.
+                <strong className="font-semibold text-slate-900">Excluded from the login quota</strong>{' '}
+                Page views, session creation, failed sign-ins, and expired or cancelled attempts.
               </p>
             </div>
           </div>
@@ -320,13 +319,13 @@ export const PricingShowcaseSection = () => {
           {/* Centered CTA Footer */}
           <div className="px-6 py-6 bg-white border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-xs text-slate-600">
-              Email OTP is included free on all plans. Mobile SMS OTP is billed strictly by usage.
+              Authentication email OTP is separate from automated emails. Accepted hosted SMS OTP sends and resends use prepaid credits on metered accounts.
             </p>
             <a href={consoleUrl('/sign-in')}
               className="group relative overflow-hidden inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-action px-6 text-xs font-medium text-white shadow-xs hover:bg-brand-hover transition-colors cursor-pointer"
             >
               <span className="relative z-10">
-                Create free DAuth project
+                Start with Community
               </span>
               <ArrowRightIcon className="relative z-10 w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               <span className="pointer-events-none absolute inset-y-0 w-12 bg-white/20 animate-sheen" />

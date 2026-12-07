@@ -1,129 +1,65 @@
-import {
-  OneTimeLinkIcon,
-  OAuthNodesIcon,
-  OtpEnvelopeIcon,
-  PasskeyFingerprintIcon,
-  PalettePortalIcon,
-  LocationPinIcon,
-  KeySecretIcon,
-  LayersIcon,
-} from './LandingIcons';
+import { OtpEnvelopeIcon, PalettePortalIcon, TerminalApiIcon, ShieldLockIcon, OAuthNodesIcon, KeySecretIcon } from './LandingIcons';
+import { consoleUrl } from '../../config';
 
 const modules = [
   {
-    index: '01',
-    title: 'One-Time Login URLs',
-    detail:
-      'Generate single-use, short-lived sign-in and sign-up links per API request to block replay attacks and session hijacking.',
-    replaces: 'Replaces static login redirects',
-    Icon: OneTimeLinkIcon,
-  },
-  {
-    index: '02',
-    title: 'Social OAuth 2.0 Flows',
-    detail:
-      'Enable Google, GitHub, Microsoft, and Facebook logins through one unified redirect and token exchange pipeline.',
-    replaces: 'Replaces separate OAuth clients',
-    Icon: OAuthNodesIcon,
-  },
-  {
-    index: '03',
-    title: 'Email & Mobile OTP',
-    detail:
-      'Built-in passwordless Email OTP on every tier paired with usage-based Mobile SMS OTP verification for rapid onboarding.',
-    replaces: 'Replaces custom OTP pipelines',
-    Icon: OtpEnvelopeIcon,
-  },
-  {
-    index: '04',
-    title: 'TOTP 2FA & Passkeys',
-    detail:
-      'Scoped authenticator QR setup and code verification alongside passwordless WebAuthn device passkeys.',
-    replaces: 'Replaces standalone MFA tools',
-    Icon: PasskeyFingerprintIcon,
-  },
-  {
-    index: '05',
-    title: 'Branded Login Portals',
-    detail:
-      'Customize brand name, logo, colors, card themes, and up to 12 custom signup fields directly from your dashboard.',
-    replaces: 'Replaces rigid hosted screens',
+    title: 'Authentication templates',
+    detail: 'Create your own hosted sign-in and sign-up flows. Set the branding, signup fields, and enabled sign-in methods for each template.',
+    topic: 'authentication',
     Icon: PalettePortalIcon,
   },
   {
-    index: '06',
-    title: 'Location-Based Access',
-    detail:
-      'Enforce geographic region restrictions and compliance access rules at the edge before tokens are ever issued.',
-    replaces: 'Replaces manual geo-blocking',
-    Icon: LocationPinIcon,
+    title: 'Custom email templates',
+    detail: 'Write HTML or plain-text templates with variables. Use DAuth’s default sender or connect your own verified address and delivery provider.',
+    topic: 'email',
+    Icon: OtpEnvelopeIcon,
   },
   {
-    index: '07',
-    title: 'Non-Custodial JWT Swap',
-    detail:
-      'Exchange short-lived token_id and client_secret server-side for signed JWTs containing user profile and custom metadata.',
-    replaces: 'Replaces custodial user silos',
+    title: 'Transactional SMS',
+    detail: 'Send your own message text from a backend or serverless function through your connected Twilio account. Trigger reminders, alerts, or confirmations from app events.',
+    topic: 'sms',
+    Icon: TerminalApiIcon,
+  },
+  {
+    title: 'Email and mobile OTP',
+    detail: 'Enable email or SMS codes per authentication template. Configure resend limits, choose an email OTP template, and fund prepaid credits for hosted SMS OTP.',
+    topic: 'authentication',
     Icon: KeySecretIcon,
   },
   {
-    index: '08',
-    title: 'Multi-App & Partner Keys',
-    detail:
-      'Provision isolated API keys, redirect URI whitelists, and client secrets across multiple products or agency clients.',
-    replaces: 'Replaces fragmented auth tenants',
-    Icon: LayersIcon,
+    title: 'Social sign-in',
+    detail: 'Enable Google, GitHub, Facebook, and Microsoft. Use DAuth’s default OAuth configuration or register your own OAuth apps for a template.',
+    topic: 'oauth',
+    Icon: OAuthNodesIcon,
+  },
+  {
+    title: 'Verification and 2FA',
+    detail: 'Use your application’s verification webhook when needed, add authenticator-app codes, and review authentication activity in the console.',
+    topic: 'endpoints-2fa',
+    Icon: ShieldLockIcon,
   },
 ];
 
-export const PlatformStripSection = () => {
-  return (
-    <section id="platform" className="border-b border-slate-200 bg-brand-canvas/70 py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-14">
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand-action block mb-3">
-            Platform
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-slate-900">
-            One API for your entire sign-in stack.
-          </h2>
-          <p className="mt-4 text-base text-slate-600 leading-relaxed">
-            Connect OAuth, one-time codes, passkeys, and branded login pages through the same stateless REST interface.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-slate-200 bg-white">
-          {modules.map((mod) => {
-            const Icon = mod.Icon;
-            return (
-              <div
-                key={mod.index}
-                className="border-r border-b border-slate-200 p-6 flex flex-col justify-between hover:bg-brand-canvas/80 transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-brand-line bg-brand-soft text-brand-action">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <span className="font-mono text-[11px] text-slate-400">
-                      {mod.index}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-semibold text-slate-900 mb-2">
-                    {mod.title}
-                  </h3>
-                  <p className="text-[13.5px] text-slate-600 leading-relaxed">
-                    {mod.detail}
-                  </p>
-                </div>
-                <div className="mt-6 pt-3.5 border-t border-slate-100 font-mono text-[11px] text-slate-500">
-                  {mod.replaces}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+export const PlatformStripSection = () => (
+  <section id="platform" className="border-b border-slate-200 bg-brand-canvas/70 py-20 lg:py-24">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 className="mb-8 max-w-3xl text-3xl font-semibold tracking-[-0.025em] text-slate-900 sm:text-4xl">
+        What you can build with DAuth
+      </h2>
+      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
+        {modules.map(({ title, detail, topic, Icon }) => (
+          <article key={title} className="flex flex-col items-start bg-white p-6">
+            <div className="mb-4 grid size-9 place-items-center rounded-lg border border-brand-line bg-brand-soft text-brand-action">
+              <Icon className="size-4" />
+            </div>
+            <h3 className="mb-2 font-semibold text-slate-900">{title}</h3>
+            <p className="mb-4 flex-1 text-sm leading-relaxed text-slate-600">{detail}</p>
+            <a href={consoleUrl('/docs#' + topic)} aria-label={title + ' documentation'} className="text-sm font-semibold text-brand-ink underline-offset-4 hover:underline">
+              Read the guide
+            </a>
+          </article>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
