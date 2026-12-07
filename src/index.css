@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@400;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+/* The logo's dominant cyan is #0bcfe5. Darker shades keep controls readable. */
+@theme static {
+  --color-brand: #0bcfe5;
+  --color-brand-action: #007484;
+  --color-brand-hover: #005a69;
+  --color-brand-ink: #064a59;
+  --color-brand-focus: #007f93;
+  --color-brand-canvas: #f2f9fc;
+  --color-brand-soft: #e5f9fc;
+  --color-brand-tint: #cef3f8;
+  --color-brand-line: #a4e8f1;
+  --color-brand-border: #d1eaf0;
+  --color-brand-secondary: #315867;
+  --color-brand-chart-secondary: #315e89;
+  --color-brand-code: #102d38;
+  --color-brand-code-line: #29525e;
+  --color-brand-code-text: #c1e5ec;
+}
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-padding-top: calc(4rem + 1px);
+  color-scheme: light !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:root, [data-theme='dark'] {
+  font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  --bg-deep: var(--color-brand-canvas);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --primary-cyan: var(--color-brand-action);
+  color-scheme: light;
+  color: var(--text-main);
+  background-color: var(--bg-deep);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-deep) !important;
+  color: var(--text-main) !important;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea, table, th, td {
+  font-family: inherit;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-cyan);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.text-slate-400, .text-slate-500 {
+  color: var(--text-muted) !important;
+}
+
+/* Landing animations and typography */
+@keyframes sheen-slide {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  55%, 100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.animate-sheen {
+  animation: sheen-slide 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheen {
+    animation: none;
+  }
+}
+
+.dauth-landing {
+  --font-sans: 'Fredoka', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fredoka', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: 'Fredoka', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: #ffffff;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dauth-landing .font-mono,
+.dauth-landing .font-sans {
+  font-family: 'Fredoka', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
