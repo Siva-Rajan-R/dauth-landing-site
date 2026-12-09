@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { consoleUrl } from '../../config';
+import { consoleUrl, DAUTH_LOGO_URL, landingUrl } from '../../config';
 import {
   ArrowRightIcon,
   CloseIcon,
@@ -106,7 +106,7 @@ export const LandingNavbar = () => {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-center md:justify-between px-4 sm:px-6 lg:px-8">
           <a href="#hero" className="flex items-center gap-2 group">
             <img
-              src="/dauth_logo.png"
+              src={DAUTH_LOGO_URL}
               alt="DAuth icon"
               className="h-8 w-8 object-contain shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
             />
@@ -115,12 +115,14 @@ export const LandingNavbar = () => {
             </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-8 text-[13.5px] font-medium text-slate-600">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-7 text-[13.5px] font-medium text-slate-600">
             {navLinks.map((item) =>
               item.isExternal ? (
                 <a
                   key={item.href}
                   href={consoleUrl(item.href)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-slate-900 transition-colors"
                 >
                   {item.label}
@@ -136,6 +138,7 @@ export const LandingNavbar = () => {
                 </a>
               )
             )}
+            <a href={landingUrl('/contact')} className="hover:text-slate-900 transition-colors">Contact</a>
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
@@ -182,6 +185,8 @@ export const LandingNavbar = () => {
                   <a
                     key={item.href}
                     href={consoleUrl(item.href)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     onClick={() => setMobileOpen(false)}
                     className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-brand-soft/70 hover:text-slate-900 transition-colors"
                   >
@@ -207,6 +212,7 @@ export const LandingNavbar = () => {
                   </a>
                 );
               })}
+              <a href={landingUrl('/contact')} onClick={() => setMobileOpen(false)} className="block rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-brand-soft">Contact</a>
             </nav>
 
             <div className="mt-2.5 pt-2.5 border-t border-slate-100 flex flex-col gap-2">

@@ -2,6 +2,17 @@ import { useEffect, useRef } from 'react';
 
 const TILE_PADDING = 12;
 
+const artworkPalette = {
+  accent: '#0bcfe5',
+  action: '#007484',
+  canvas: '#f2f9fc',
+  soft: '#e5f9fc',
+  tint: '#cef3f8',
+  line: '#a4e8f1',
+  ink: '#064a59',
+  secondary: '#315867',
+};
+
 const ARTIFACT_KINDS = [
   'google',
   'github',
@@ -261,8 +272,8 @@ function createTile(kind, size, featured, pixelRatio, palette) {
   ctx.stroke();
 
   const sheen = ctx.createLinearGradient(0, -half, 0, half);
-  sheen.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
-  sheen.addColorStop(0.75, 'rgba(255, 255, 255, 0.12)');
+  sheen.addColorStop(0, 'rgb(255 255 255 / .95)');
+  sheen.addColorStop(0.75, 'rgb(255 255 255 / .12)');
   ctx.strokeStyle = sheen;
   drawRoundedRect(ctx, -half + 2, -half + 2, size - 4, size - 4, radius - 2);
   ctx.stroke();
@@ -280,14 +291,6 @@ export function DAuthAntigravityField() {
     if (!canvas || !parent) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const styles = getComputedStyle(canvas);
-    const readColor = (suffix = '') => styles.getPropertyValue(`--color-brand${suffix}`).trim();
-    const palette = {
-      accent: readColor(), action: readColor('-action'), canvas: readColor('-canvas'),
-      soft: readColor('-soft'), tint: readColor('-tint'), line: readColor('-line'),
-      ink: readColor('-ink'), secondary: readColor('-secondary'),
-    };
-
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
@@ -310,7 +313,7 @@ export function DAuthAntigravityField() {
         const key = `${kind}:${size}`;
         let tile = tiles.get(key);
         if (!tile) {
-          tile = createTile(kind, size, featured, pixelRatio, palette);
+          tile = createTile(kind, size, featured, pixelRatio, artworkPalette);
           tiles.set(key, tile);
         }
 

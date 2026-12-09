@@ -98,7 +98,7 @@ export const AuthArchitectureSection = () => {
               animationData={WorkFlowLottie}
               loop={true}
               autoplay={false}
-              className="w-full max-w-[540px] lg:max-w-[580px] h-auto mix-blend-multiply"
+              className="w-full max-w-[540px] lg:max-w-[580px] h-auto"
             />
           </div>
         </div>

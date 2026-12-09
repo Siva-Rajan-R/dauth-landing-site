@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { DAuthAntigravityField } from './DAuthAntigravityField';
 import { ArrowRightIcon, CheckIcon, InfoIcon } from './LandingIcons';
-import { consoleUrl } from '../../config';
+import { consoleUrl, landingUrl } from '../../config';
 
 const freePlan = {
   name: 'Community',
@@ -94,7 +94,7 @@ export const PricingShowcaseSection = () => {
   return (
     <section
       id="pricing"
-      className="relative overflow-hidden border-b border-slate-200 bg-brand-canvas/60 py-20 lg:py-28"
+      className="landing-pricing-background relative overflow-hidden border-b border-slate-200 py-20 lg:py-28"
     >
       <DAuthAntigravityField />
 
@@ -143,7 +143,7 @@ export const PricingShowcaseSection = () => {
           </div>
 
           {/* Separated Free vs Paid Plans Layout */}
-          <div className="p-6 sm:p-8 lg:p-10 border-b border-slate-200 bg-brand-canvas/40 space-y-8">
+          <div className="landing-pricing-plans p-6 sm:p-8 lg:p-10 border-b border-slate-200 space-y-8">
             {/* Standalone Free Plan Card */}
             <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -261,14 +261,15 @@ export const PricingShowcaseSection = () => {
                         )}
                       </div>
 
-                      <a href={consoleUrl(plan.name === 'Enterprise' ? '/contact' : '/sign-in')}
+                      <a href={plan.name === 'Enterprise' ? landingUrl('/contact') : consoleUrl('/sign-in')}
                         className={`flex w-full h-11 items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                           plan.popular
-                            ? 'bg-brand-action text-white hover:bg-brand-hover shadow-xs'
+                            ? 'relative overflow-hidden bg-brand-action text-white hover:bg-brand-hover shadow-xs'
                             : 'border border-slate-300 bg-white text-slate-800 hover:bg-brand-canvas'
                         }`}
                       >
-                        {plan.cta}
+                        <span className="relative z-10">{plan.cta}</span>
+                        {plan.popular && <span aria-hidden="true" className="animate-sheen pointer-events-none absolute inset-0" />}
                       </a>
 
                       <ul className="mt-7 pt-6 border-t border-slate-200/80 space-y-3 text-sm text-slate-700">
@@ -328,7 +329,7 @@ export const PricingShowcaseSection = () => {
                 Start with Community
               </span>
               <ArrowRightIcon className="relative z-10 w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-              <span className="pointer-events-none absolute inset-y-0 w-12 bg-white/20 animate-sheen" />
+              <span aria-hidden="true" className="animate-sheen pointer-events-none absolute inset-0" />
             </a>
           </div>
         </div>

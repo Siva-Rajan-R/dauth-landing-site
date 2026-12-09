@@ -13,7 +13,7 @@ export const LandingHero = () => {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden border-b border-brand-border bg-linear-to-b from-brand-soft via-brand-canvas to-white min-h-[calc(100svh-4rem)] flex items-center"
+      className="landing-hero-background relative overflow-hidden border-b border-brand-border min-h-[calc(100svh-4rem)] flex items-center"
     >
       <DAuthAntigravityField />
       <div className="relative z-10 w-full mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20 text-center">

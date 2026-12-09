@@ -8,7 +8,6 @@ import { UseCasesSection } from '../Sections/Landing/UseCasesSection';
 import { PricingShowcaseSection } from '../Sections/Landing/PricingShowcaseSection';
 import { ComparisonSection } from '../Sections/Landing/ComparisonSection';
 import { FaqSection } from '../Sections/Landing/FaqSection';
-import { LandingFooter } from '../Sections/Landing/LandingFooter';
 
 export const HomePage = () => {
   useEffect(() => {
@@ -32,7 +31,7 @@ export const HomePage = () => {
   }, []);
 
   return (
-    <div className="dauth-landing min-h-screen flex flex-col bg-white text-slate-900 selection:bg-brand-tint selection:text-brand-ink">
+    <>
       <LandingNavbar />
       <main className="flex-1">
         <LandingHero />
@@ -44,7 +43,6 @@ export const HomePage = () => {
         <ComparisonSection />
         <FaqSection />
       </main>
-      <LandingFooter />
-    </div>
+    </>
   );
 };

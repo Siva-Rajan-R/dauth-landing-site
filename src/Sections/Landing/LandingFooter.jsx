@@ -1,34 +1,37 @@
 import { DAuthAntigravityField } from './DAuthAntigravityField';
 import { ArrowRightIcon } from './LandingIcons';
-import { consoleUrl } from '../../config';
+import { consoleUrl, DAUTH_LOGO_URL, landingUrl } from '../../config';
+
+import { version } from '../../../package.json';
 
 export const LandingFooter = () => {
 
   return (
     <>
-      {/* Editorial Light-Mode CTA Band */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-white py-20 lg:py-24">
-        <DAuthAntigravityField />
+      <section className="landing-cta-background relative overflow-hidden border-b border-brand-code-line py-20 lg:py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-15"><DAuthAntigravityField /></div>
         <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand-action block mb-3">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand-code-text block mb-3">
             Get Started
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.025em] text-slate-900">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.025em] text-brand-surface">
             Set up authentication and messaging
           </h2>
-          <p className="mt-4 text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+          <p className="mt-4 text-base text-brand-code-text max-w-xl mx-auto leading-relaxed">
             Create your first authentication template, set up an email sender, and connect messaging to your application.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <a href={consoleUrl('/sign-in')}
-              className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand-action px-6 text-sm font-medium text-white hover:bg-brand-hover transition-colors cursor-pointer"
+              className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand-surface px-6 text-sm font-semibold text-brand-action hover:bg-brand-tint transition-colors cursor-pointer"
             >
               <span>Start building free</span>
               <ArrowRightIcon className="w-4 h-4" />
             </a>
             <a
               href={consoleUrl('/docs')}
-              className="inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-lg border border-slate-300 bg-white px-6 text-sm font-medium text-slate-800 hover:bg-brand-canvas transition-colors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-lg border border-brand-line/70 px-6 text-sm font-medium text-brand-code-text hover:bg-brand-code-line transition-colors"
             >
               Read documentation
             </a>
@@ -37,13 +40,13 @@ export const LandingFooter = () => {
       </section>
 
       {/* Structured Light-Mode Footer */}
-      <footer className="bg-brand-canvas/70 py-14">
+      <footer className="landing-footer-background py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8 pb-12 border-b border-slate-200">
             <div className="col-span-2">
               <div className="flex items-center gap-2 mb-3.5">
                 <img
-                  src="/dauth_logo.png"
+                  src={DAUTH_LOGO_URL}
                   alt="DAuth icon"
                   className="h-7 w-7 object-contain shrink-0"
                 />
@@ -61,12 +64,12 @@ export const LandingFooter = () => {
                 Platform
               </h4>
               <ul className="space-y-2.5 text-xs text-slate-600">
-                <li><a href="#platform" className="hover:text-slate-900">Overview</a></li>
-                <li><a href="#capabilities" className="hover:text-slate-900">One-Time URLs</a></li>
-                <li><a href={consoleUrl('/docs#authentication')} className="hover:text-slate-900">Authentication</a></li>
-                <li><a href={consoleUrl('/docs#email')} className="hover:text-slate-900">Email templates</a></li>
-                <li><a href={consoleUrl('/docs#sms')} className="hover:text-slate-900">SMS sending</a></li>
-                <li><a href="#pricing" className="hover:text-slate-900">Pricing</a></li>
+                <li><a href={landingUrl('/#platform')} className="hover:text-slate-900">Overview</a></li>
+                <li><a href={landingUrl('/#capabilities')} className="hover:text-slate-900">One-Time URLs</a></li>
+                <li><a href={consoleUrl('/docs#authentication')} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">Authentication</a></li>
+                <li><a href={consoleUrl('/docs#email')} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">Email templates</a></li>
+                <li><a href={consoleUrl('/docs#sms')} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">SMS sending</a></li>
+                <li><a href={landingUrl('/#pricing')} className="hover:text-slate-900">Pricing</a></li>
               </ul>
             </div>
 
@@ -75,10 +78,10 @@ export const LandingFooter = () => {
                 Developers
               </h4>
               <ul className="space-y-2.5 text-xs text-slate-600">
-                <li><a href={consoleUrl('/docs')} className="hover:text-slate-900">Documentation</a></li>
+                <li><a href={consoleUrl('/docs')} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">Documentation</a></li>
                 <li><a href={consoleUrl('/sign-in')} className="hover:text-slate-900">Console Portal</a></li>
-                <li><a href="#architecture" className="hover:text-slate-900">Architecture</a></li>
-                <li><a href="#use-cases" className="hover:text-slate-900">Use Cases</a></li>
+                <li><a href={landingUrl('/#architecture')} className="hover:text-slate-900">Architecture</a></li>
+                <li><a href={landingUrl('/#use-cases')} className="hover:text-slate-900">Use Cases</a></li>
               </ul>
             </div>
 
@@ -87,11 +90,11 @@ export const LandingFooter = () => {
                 Company
               </h4>
               <ul className="space-y-2.5 text-xs text-slate-600">
-                <li><a href={consoleUrl('/contact')} className="hover:text-slate-900">Contact Sales</a></li>
+                <li><a href={landingUrl('/contact')} className="hover:text-slate-900">Contact Sales</a></li>
                 <li><a href={consoleUrl('/privacy')} className="hover:text-slate-900">Privacy Policy</a></li>
                 <li><a href={consoleUrl('/account-deletion')} className="hover:text-slate-900">Account Deletion</a></li>
                 <li><a href={consoleUrl('/terms')} className="hover:text-slate-900">Terms of Service</a></li>
-                <li><a href="#faq" className="hover:text-slate-900">Technical FAQ</a></li>
+                <li><a href={landingUrl('/#faq')} className="hover:text-slate-900">Technical FAQ</a></li>
               </ul>
             </div>
           </div>
@@ -107,13 +110,13 @@ export const LandingFooter = () => {
               >
                 Debuggers Technologies
               </a>
-              . All rights reserved.
+              . All rights reserved. <span className="whitespace-nowrap">v{version}</span>
             </p>
             <div className="flex items-center gap-6">
               <a href={consoleUrl('/terms')} className="hover:text-slate-900">Terms</a>
               <a href={consoleUrl('/privacy')} className="hover:text-slate-900">Privacy</a>
               <a href={consoleUrl('/account-deletion')} className="hover:text-slate-900">Account Deletion</a>
-              <a href="#architecture" className="hover:text-slate-900">Security</a>
+              <a href={landingUrl('/#architecture')} className="hover:text-slate-900">Security</a>
             </div>
           </div>
         </div>

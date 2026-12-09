@@ -2,23 +2,37 @@
 
 @import "tailwindcss";
 
-/* The logo's dominant cyan is #0bcfe5. Darker shades keep controls readable. */
+/* Black, white, and neutral gray surfaces and controls. */
 @theme static {
-  --color-brand: #0bcfe5;
-  --color-brand-action: #007484;
-  --color-brand-hover: #005a69;
-  --color-brand-ink: #064a59;
-  --color-brand-focus: #007f93;
-  --color-brand-canvas: #f2f9fc;
-  --color-brand-soft: #e5f9fc;
-  --color-brand-tint: #cef3f8;
-  --color-brand-line: #a4e8f1;
-  --color-brand-border: #d1eaf0;
-  --color-brand-secondary: #315867;
-  --color-brand-chart-secondary: #315e89;
-  --color-brand-code: #102d38;
-  --color-brand-code-line: #29525e;
-  --color-brand-code-text: #c1e5ec;
+  --color-brand: #777777;
+  --color-brand-action: #111111;
+  --color-brand-on-action: #ffffff;
+  --color-brand-hover: #303030;
+  --color-brand-ink: #242424;
+  --color-brand-focus: #626262;
+  --color-brand-canvas: #f5f5f5;
+  --color-brand-surface: #ffffff;
+  --color-brand-soft: #eeeeee;
+  --color-brand-tint: #e5e5e5;
+  --color-brand-line: #b8b8b8;
+  --color-brand-border: #dedede;
+  --color-brand-secondary: #474747;
+  --color-brand-chart-secondary: #696969;
+  --color-brand-code: #111111;
+  --color-brand-code-line: #383838;
+  --color-brand-code-text: #ededed;
+  --color-white: #ffffff;
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f1f1f1;
+  --color-slate-200: #e4e4e4;
+  --color-slate-300: #c8c8c8;
+  --color-slate-400: #919191;
+  --color-slate-500: #646464;
+  --color-slate-600: #525252;
+  --color-slate-700: #424242;
+  --color-slate-800: #292929;
+  --color-slate-900: #161616;
+  --color-slate-950: #0d0d0d;
 }
 
 @theme {
@@ -42,8 +56,8 @@ html {
   font-weight: 400;
 
   --bg-deep: var(--color-brand-canvas);
-  --text-main: #0f172a;
-  --text-muted: #475569;
+  --text-main: var(--color-slate-900);
+  --text-muted: var(--color-slate-600);
   --primary-cyan: var(--color-brand-action);
   color-scheme: light;
   color: var(--text-main);
@@ -83,7 +97,7 @@ button, input, select, textarea, table, th, td {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--color-slate-300);
   border-radius: 20px;
 }
 
@@ -107,31 +121,67 @@ button, input, select, textarea, table, th, td {
 /* Landing animations and typography */
 @keyframes sheen-slide {
   0% {
-    transform: translateX(-120%) skewX(-18deg);
+    transform: translateX(-110%);
   }
   55%, 100% {
-    transform: translateX(240%) skewX(-18deg);
+    transform: translateX(110%);
   }
 }
 
 .animate-sheen {
+  background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / .22) 50%, transparent 60%);
   animation: sheen-slide 4.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-sheen {
-    animation: none;
+    display: none;
   }
 }
 
 .dauth-landing {
+  --landing-logo-cyan: 11 207 229;
+  --landing-logo-teal: 0 116 132;
   --font-sans: 'Fredoka', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: 'Fredoka', ui-sans-serif, system-ui, -apple-system, sans-serif;
   font-family: 'Fredoka', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  background-color: #ffffff;
-  color: #0f172a;
+  background-color: var(--color-brand-surface);
+  color: var(--text-main);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.landing-hero-background {
+  background:
+    radial-gradient(ellipse 72% 85% at 12% 4%, rgb(var(--landing-logo-cyan) / .26), transparent 74%),
+    radial-gradient(ellipse 62% 80% at 96% 42%, rgb(var(--landing-logo-teal) / .16), transparent 76%),
+    linear-gradient(var(--color-brand-canvas), var(--color-brand-surface));
+}
+
+.landing-pricing-background {
+  background:
+    radial-gradient(ellipse 85% 26% at 84% 3%, rgb(var(--landing-logo-cyan) / .22), transparent 76%),
+    radial-gradient(ellipse 62% 40% at 0% 67%, rgb(var(--landing-logo-teal) / .13), transparent 78%),
+    var(--color-brand-canvas);
+}
+
+.landing-pricing-plans {
+  background:
+    radial-gradient(ellipse at 70% 88%, rgb(var(--landing-logo-cyan) / .12), transparent 82%),
+    var(--color-brand-canvas);
+}
+
+.landing-cta-background {
+  background:
+    radial-gradient(ellipse 68% 125% at 94% 106%, rgb(var(--landing-logo-cyan) / .25), transparent 76%),
+    radial-gradient(ellipse 65% 115% at 7% 0%, rgb(var(--landing-logo-teal) / .42), transparent 78%),
+    var(--color-brand-code);
+}
+
+.landing-footer-background {
+  background:
+    radial-gradient(ellipse 66% 100% at 4% 100%, rgb(var(--landing-logo-cyan) / .14), transparent 76%),
+    var(--color-brand-canvas);
 }
 
 .dauth-landing .font-mono,

@@ -54,7 +54,7 @@ export const PlatformStripSection = () => (
             </div>
             <h3 className="mb-2 font-semibold text-slate-900">{title}</h3>
             <p className="mb-4 flex-1 text-sm leading-relaxed text-slate-600">{detail}</p>
-            <a href={consoleUrl('/docs#' + topic)} aria-label={title + ' documentation'} className="text-sm font-semibold text-brand-ink underline-offset-4 hover:underline">
+            <a href={consoleUrl('/docs#' + topic)} target="_blank" rel="noopener noreferrer" aria-label={title + ' documentation'} className="text-sm font-semibold text-brand-ink underline-offset-4 hover:underline">
               Read the guide
             </a>
           </article>
